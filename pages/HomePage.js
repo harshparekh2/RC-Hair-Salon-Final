@@ -5,12 +5,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 const HomePage = {
   render: () => {
     const services = [
-      { name: 'Classic Haircut', price: '800', img: 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=2670&auto=format&fit=crop' },
-      { name: 'Modern Fade', price: '1200', img: 'https://images.unsplash.com/photo-1622286342621-4bd78cf2e59a?q=80&w=2574&auto=format&fit=crop' },
-      { name: 'Beard Trim & Style', price: '600', img: 'https://images.unsplash.com/photo-1632345031435-8727f669d281?q=80&w=2574&auto=format&fit=crop' },
-      { name: 'Royal Shave', price: '900', img: 'https://images.unsplash.com/photo-1621607512022-6aecc4fed814?q=80&w=2670&auto=format&fit=crop' },
-      { name: 'Luxury Scalp Treatment', price: '1100', img: 'https://images.unsplash.com/photo-1590556642351-3d22f3da04c9?q=80&w=2574&auto=format&fit=crop', desktopOnly: true },
-      { name: 'Hair Spa & Massage', price: '1400', img: 'https://images.unsplash.com/photo-1612705227716-707bfb3b542f?q=80&w=2574&auto=format&fit=crop', desktopOnly: true },
+      { name: 'Classic Haircut', price: '800', img: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?q=80&w=800&auto=format&fit=crop' },
+      { name: 'Modern Fade', price: '1200', img: 'https://images.unsplash.com/photo-1620331311520-246422fd82f9?q=80&w=800&auto=format&fit=crop' },
+      { name: 'Beard Trim & Style', price: '600', img: 'https://images.unsplash.com/photo-1621607512022-6aecc4fed814?q=80&w=800&auto=format&fit=crop' },
+      { name: 'Royal Shave', price: '900', img: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=800&auto=format&fit=crop' },
+      { name: 'Luxury Scalp Treatment', price: '1100', img: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?q=80&w=800&auto=format&fit=crop', desktopOnly: true },
+      { name: 'Hair Spa & Massage', price: '1400', img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800&auto=format&fit=crop', desktopOnly: true },
+      { name: 'Wedding & Events Ready', price: 'Custom Quote', img: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=800&auto=format&fit=crop' },
     ];
 
     const fmtDate = (d) => {
@@ -46,7 +47,9 @@ const HomePage = {
               <div class="service-content">
                 <h3>${service.name}</h3>
                 <p>A premium service for the discerning gentleman.</p>
-                <a class="service-price" data-service="${service.name}">Book for ₹${service.price}</a>
+                <a class="service-price" data-service="${service.name}">
+                  ${isNaN(service.price) ? service.price : 'Book for ₹' + service.price}
+                </a>
               </div>
             </div>
           `).join('')}
